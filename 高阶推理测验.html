@@ -241,41 +241,6 @@ button{font-family:inherit;cursor:pointer}
 .opt.txt{font-size:14.5px;line-height:1.65;text-align:left;align-items:flex-start;justify-content:center;padding:16px 16px 16px 20px;min-height:74px}
 .opt.txt .key{position:static;border:1px solid currentColor;width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:50%;font-size:10.5px}
 
-.numrow{display:flex;gap:12px;align-items:stretch;max-width:420px;margin-top:6px}
-.numrow input{flex:1;border:1.5px solid #111;padding:16px 18px;font-size:22px;font-family:var(--mono);outline:none;background:#fff}
-.numrow input:focus{box-shadow:4px 4px 0 #111}
-.numrow .unit{display:flex;align-items:center;font-size:15px;color:var(--mid);white-space:nowrap}
-.numrow .btn{padding:0 26px}
-
-.digits-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;gap:18px;text-align:center}
-.digits-stage .cap{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--mid)}
-.digit{font-family:var(--mono);font-size:92px;font-weight:700;line-height:1;animation:digitIn .28s ease}
-@keyframes digitIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
-.dots-prog{display:flex;gap:8px}
-.dots-prog i{width:7px;height:7px;border-radius:50%;background:var(--g2);display:block}
-.dots-prog i.on{background:#111}
-.dspan-input{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.dspan-input input{width:62px;height:64px;border:1.5px solid #111;text-align:center;font-family:var(--mono);font-size:28px;outline:none;background:#fff}
-.dspan-input input:focus{box-shadow:3px 3px 0 #111;transform:translate(-1px,-1px)}
-
-.search-stage{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin:10px 0 26px}
-.search-target{display:flex;gap:12px;padding:14px 16px;border:1.5px solid #111;background:var(--paper)}
-.search-target svg,.search-row svg{width:34px;height:34px}
-.search-row{display:flex;gap:12px;justify-content:space-between;padding:12px 16px;border:1px solid #111;background:#fff}
-.yn{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.yn .opt{flex-direction:row;gap:10px;min-height:64px;font-size:15px;letter-spacing:.1em}
-
-.code-key{display:grid;grid-template-columns:repeat(6,1fr);border:1.5px solid #111;margin-bottom:22px}
-.code-key div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;border-right:1px solid #111}
-.code-key div:last-child{border-right:0}
-.code-key b{font-family:var(--mono);font-size:20px}
-.code-key svg{width:28px;height:28px}
-.code-stage{display:flex;align-items:center;justify-content:center;gap:40px;min-height:150px}
-.code-stage .sym{width:86px;height:86px}
-.code-pad{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
-.code-pad button{border:1.5px solid #111;background:#fff;padding:14px 0;font-family:var(--mono);font-size:18px;font-weight:700;transition:.15s}
-.code-pad button:hover{background:#111;color:#fff}
-
 .break-screen{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
 .break-screen .big{font-family:var(--serif);font-size:clamp(50px,9vw,110px);font-weight:700;letter-spacing:.1em;margin:0}
 .break-screen p{color:var(--mid);font-size:14px;line-height:2;margin:10px 0 26px}
@@ -361,10 +326,6 @@ button{font-family:inherit;cursor:pointer}
   .opts.text{grid-template-columns:1fr}
   .cred-grid{grid-template-columns:1fr 1fr}
   .steps-dots{display:none}
-  .search-stage{grid-template-columns:1fr;gap:14px}
-  .code-key{grid-template-columns:repeat(3,1fr)}
-  .code-key div:nth-child(3){border-right:0}
-  .code-key div:nth-child(-n+3){border-bottom:1px solid #111}
   .app-bar{padding:0 14px}
   .screen{padding:26px 14px 60px}
   .idx-row{grid-template-columns:96px 1fr 54px}
@@ -891,85 +852,7 @@ const LOGIC=[
  {q:'四人中有一人打碎了玻璃。甲说：“不是我。”乙说：“是丁。”丙说：“是乙。”丁说：“乙在撒谎。”已知只有一人说真话。打碎玻璃的是：', opts:['甲','乙','丙','丁'], a:0, exp:'乙与丁的话互相矛盾，必有一真一假。既然只有一人说真话，则甲、丙都说假话。甲的话为假 → 是甲打碎的；此时乙“是丁”为假、丁“乙在撒谎”为真，恰有一真，自洽。'}
 ];
 
-/* ================= ANALOGY ITEMS ================= */
-const ANA=[
- {a:{kind:'shape',shape:0,fill:0},b:{kind:'shape',shape:0,fill:2},c:{kind:'shape',shape:1,fill:0},
-  opts:[SH(1,2),SH(1,1),SH(1,0),SH(0,2)],ans:0,exp:'规则：形状不变，填充由空变黑。方形应由空心变为黑色。'},
- {a:SH(0,0),b:SH(0,0,2),c:SH(2,0),
-  opts:[SH(2,0,2),SH(2,0,3),SH(0,0,2),SH(2,0,1)],ans:0,exp:'规则：形状不变，数量加 1。一个三角形变为两个三角形。'},
- {a:{kind:'arrow',a:0},b:{kind:'arrow',a:180},c:{kind:'arrow',a:90},
-  opts:[{kind:'arrow',a:270},{kind:'arrow',a:90},{kind:'arrow',a:0},{kind:'arrow',a:180}],ans:0,exp:'规则：箭头旋转 180°。朝右的箭头变为朝左。'},
- {a:SH(0,0,1,1),b:SH(0,1,1,.55),c:SH(3,0,1,1),
-  opts:[SH(3,1,1,.55),SH(3,1,1,1),SH(3,0,1,.55),SH(0,1,1,.55)],ans:0,exp:'规则：尺寸缩小且填充变灰。大菱形变为灰色小菱形。'},
- {a:SG(3),b:SG(6),c:SG(9),
-  opts:[SG(3),SG(9),SG(6),SG(5)],ans:0,exp:'规则：整体顺时针旋转 90°（上边→右边，左边→上边）。上边＋左边旋转后仍为上边＋右边，即图形 3。'},
- {a:SH(1,0),b:SH(1,2,2),c:SH(0,0),
-  opts:[SH(0,2,2),SH(0,1,2),SH(0,2,1),SH(1,2,2)],ans:0,exp:'规则：数量翻倍且填充变黑。一个空心圆变为两个黑色圆。'}
-];
-
-/* ================= VERBAL ITEMS ================= */
-const INFO=[
- {q:'太阳系中体积最大的行星是：',opts:['木星','土星','地球','火星'],a:0,exp:'木星是太阳系体积和质量最大的行星。'},
- {q:'中国的陆地国土面积约为多少万平方千米？',opts:['960 万','560 万','1200 万','780 万'],a:0,exp:'中国陆地面积约 960 万平方千米。'},
- {q:'地球上面积最大的大洋是：',opts:['太平洋','大西洋','印度洋','北冰洋'],a:0,exp:'太平洋是面积最大、最深的大洋。'},
- {q:'人体中最长的骨头是：',opts:['股骨','胫骨','肱骨','锁骨'],a:0,exp:'股骨（大腿骨）是人体最长、最粗壮的骨头。'},
- {q:'光在真空中的传播速度约为：',opts:['30 万千米/秒','3 万千米/秒','300 万千米/秒','3000 千米/秒'],a:0,exp:'光速约 3×10⁸ 米/秒，即 30 万千米/秒。'},
- {q:'世界上第一台通用电子计算机的英文名称是：',opts:['ENIAC','EDVAC','UNIVAC','IBM 360'],a:0,exp:'ENIAC 于 1946 年公开，通常被视为第一台通用电子计算机。'},
- {q:'中国历史上第一个统一的中央集权王朝是：',opts:['秦朝','汉朝','周朝','隋朝'],a:0,exp:'公元前 221 年秦灭六国，建立中国历史上第一个统一的中央集权王朝。'},
- {q:'“三大产能营养素”不包括下列哪一项？',opts:['维生素','碳水化合物','脂肪','蛋白质'],a:0,exp:'三大产能营养素是碳水化合物、脂肪、蛋白质；维生素不直接提供能量。'}
-];
-const SIM=[
- {q:'苹果 — 香蕉',opts:['都属于水果','都在冬季成熟','都是坚果','都只能生吃'],a:0,exp:'二者同属“水果”这一上位概念，是最概括的共同点。'},
- {q:'老虎 — 狼',opts:['都是哺乳动物（野生动物）','都是猫科动物','都只靠群体捕猎','都是食草动物'],a:0,exp:'二者都是哺乳纲的野生动物，抽象层级恰当。'},
- {q:'火车 — 轮船',opts:['都是交通运输工具','都以汽油为燃料','都需要专用跑道','都只能运送旅客'],a:0,exp:'二者都是交通运输工具，这是最概括的共同类别。'},
- {q:'愤怒 — 喜悦',opts:['都是情绪（情感）','都是消极情绪','都由挫折引起','都伴随哭泣'],a:0,exp:'二者都是人的基本情绪，属于同一上位概念。'},
- {q:'尺子 — 天平',opts:['都是测量工具','都用来测量长度','都必须在实验室使用','都由金属制成'],a:0,exp:'尺子测长度、天平测质量，共同点是“测量工具”。'},
- {q:'铅笔 — 钢笔',opts:['都是书写工具','都需要墨水','都含石墨','都能被橡皮擦除'],a:0,exp:'二者都是书写工具，其余选项只适用于其中一种。'},
- {q:'法律 — 道德',opts:['都是调节社会关系的行为规范','都由国家强制力保证实施','都只约束特定职业人群','都是成文的规则'],a:0,exp:'二者都是社会规范；国家强制力、成文性只属于法律。'},
- {q:'诗歌 — 小说',opts:['都是文学体裁','都以押韵为特征','都以叙事虚构为主','都属于实用文体'],a:0,exp:'二者都是文学体裁，押韵属于诗歌、叙事虚构更接近小说。'}
-];
-
-/* ================= MEMORY / SPEED DATA ================= */
-const DIG_F=[[5,8,2],[6,4,3,9],[4,2,7,3,1],[8,1,5,9,2,6],[3,9,4,1,7,2,8]];
-const DIG_B=[[7,2],[5,9,1],[8,3,6,2],[4,7,1,9,3]];
-const ARITH=[
- {q:'小李买了 3 支笔，每支 4 元，付给收银员 20 元，应找回多少元？',ans:8,unit:'元',exp:'3×4＝12 元，20－12＝8 元。'},
- {q:'一列火车以每小时 80 公里的速度行驶 2.5 小时，行驶了多少公里？',ans:200,unit:'公里',exp:'80×2.5＝200 公里。'},
- {q:'某商品原价 200 元，先涨价 10%，再在原价基础上降价 10%，现价是多少元？',ans:198,unit:'元',exp:'200×1.1×0.9＝198 元（注意两次比例基数不同，不是 200 元）。'},
- {q:'一项工作，甲单独做 6 天完成，乙单独做 12 天完成。两人合作需要多少天？',ans:4,unit:'天',exp:'效率和＝1/6＋1/12＝1/4，故需 4 天。'},
- {q:'三个连续偶数之和是 48，其中最大的数是多少？',ans:18,unit:'',exp:'设中间数为 x，则 3x＝48，x＝16，最大数为 18。'},
- {q:'一个水池，单开进水管 6 小时注满，单开出水管 8 小时放空。若同时打开，多少小时可以注满？',ans:24,unit:'小时',exp:'每小时净进水＝1/6－1/8＝1/24，故需 24 小时。'}
-];
-const SYM=[
- '<circle cx="20" cy="20" r="13"/>',
- '<rect x="7" y="7" width="26" height="26"/>',
- '<polygon points="20,5 35,33 5,33"/>',
- '<polygon points="20,5 35,20 20,35 5,20"/>',
- '<polygon points="20,5 24.4,14.8 35,15.8 27,23 29.3,33.4 20,28 10.7,33.4 13,23 5,15.8 15.6,14.8"/>',
- '<path d="M20 6v28M6 20h28"/>'
-];
-function symSVG(i){
-  return `<svg viewBox="0 0 40 40" fill="none" stroke="#111111" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true">${SYM[i]}</svg>`;
-}
-function genSearch(){
-  const items=[];
-  for(let k=0;k<40;k++){
-    const yes=k%2===0;
-    const pk=shuffle([0,1,2,3,4,5]);
-    const targets=[pk[0],pk[1]];
-    const row=[];
-    if(yes){for(let i=0;i<5;i++)row.push(rnd(0,5));row[rnd(0,4)]=targets[rnd(0,1)];}
-    else{const others=[2,3,4,5].map(x=>pk[x]);for(let i=0;i<5;i++)row.push(others[rnd(0,3)]);}
-    items.push({targets,row,yes});
-  }
-  return items;
-}
-const CODEDIG=[1,2,3,4,5,6];
-
 /* ================= SUBTEST DEFINITIONS ================= */
-function exRow(a,b,c,d){
-  return `<div class="ex-row">${specSVG(a)}<span class="arrow">→</span>${specSVG(b)}<span class="arrow">｜</span>${specSVG(c)}<span class="arrow">→</span>${specSVG(d)}<span class="mark">第二项为答案</span></div>`;
-}
 const SUBS={
  matrix:{name:'高阶矩阵',idx:'PRI',max:16,limit:0,disc:99,
   bs:[0.7,1.0,1.3,1.6,1.9,2.1,2.3,2.5,2.7,2.9,3.1,3.3,3.5,3.7,3.9,4.2],
@@ -997,7 +880,7 @@ const IDX_NAME={VCI:'言语推理指数',PRI:'知觉推理指数',WMI:'数量推
 const IDX_EN={VCI:'Verbal Reasoning Index',PRI:'Perceptual Reasoning Index',WMI:'Quantitative Reasoning Index',PSI:'Logical Reasoning Index'};
 
 /* ================= ENGINE ================= */
-const ST={subject:{},startAt:0,clockTimer:null,sub:null,subIdx:0,cur:null,results:{},tItem:null,tBlock:null,tDig:null,lock:false};
+const ST={subject:{},startAt:0,clockTimer:null,sub:null,subIdx:0,cur:null,results:{},tItem:null,lock:false};
 function show(id){
   $$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
   window.scrollTo({top:0,behavior:'instant'});
@@ -1053,8 +936,7 @@ function renderOverview(){
     h+=`<div class="ov-idx"><h4>${IDX_NAME[k]}</h4><span class="en">${IDX_EN[k]}</span><ol>`;
     groups[k].forEach(id=>{
       const sb=SUBS[id];
-      const lim=sb.limit>0?((id==='search'||id==='coding')?`限时 ${sb.limit} 秒`:`${sb.max} 题 · ${sb.limit} 秒/题`):`${sb.max} 题 · 不限时`;
-      h+=`<li>${sb.name}<span>${lim}</span></li>`;
+      h+=`<li>${sb.name}<span>${sb.max} 题 · 不限时</span></li>`;
     });
     h+='</ol></div>';
   }
@@ -1076,7 +958,7 @@ function gotoSub(i){
     <div class="intro-top">
       <div><div class="eyebrow">SUBTEST ${pad(i+1)} / ${pad(ORDER.length)} · ${sb.idx} ${IDX_NAME[sb.idx]}</div>
       <h2>${sb.name}</h2></div>
-      <span class="badge">${sb.limit>0?((id==='search'||id==='coding')?'限时 '+sb.limit+' 秒':'每题 '+sb.limit+' 秒 · 共 '+sb.max+' 题'):'不限时 · 共 '+sb.max+' 题'}</span>
+      <span class="badge">不限时 · 共 ${sb.max} 题</span>
     </div>
     <div class="inst">${sb.inst}</div>
     <div class="ex-box"><div class="cap"><span>示范例题 · EXAMPLE</span><span>不计分</span></div>${sb.ex}</div>
@@ -1087,18 +969,15 @@ function gotoSub(i){
   show('s-intro');
 }
 function clearTimers(){
-  clearInterval(ST.tItem);clearInterval(ST.tBlock);clearTimeout(ST.tDig);
-  ST.tItem=null;ST.tBlock=null;ST.tDig=null;ST.lock=false;
+  clearInterval(ST.tItem);
+  ST.tItem=null;ST.lock=false;
 }
 function beginSub(id){
   const sb=SUBS[id];
   ST.sub=id;ST.cur=null;ST.lock=false;
   ST.run={acc:[],rt:[],choice:[],timeout:0,fast:0,wrongStreak:0,startAt:Date.now(),idx:0,detail:[]};
   show('s-item');
-  if(id==='digits'){ST.run.trials=[...DIG_F.map(s=>({seq:s,back:false})),...DIG_B.map(s=>({seq:s,back:true}))];startDigitTrial();}
-  else if(id==='search'){ST.run.items=genSearch();startBlock('search');renderSearch();}
-  else if(id==='coding'){ST.run.items=null;startBlock('coding');renderCoding();}
-  else renderItem();
+  renderItem();
 }
 function endSub(reason){
   clearTimers();
@@ -1202,168 +1081,14 @@ function resolveChoice(k,timeout){
   if(r.wrongStreak>=sb.disc){endSub(`连续答错 ${sb.disc} 题，按停测规则中止本分测验`);return;}
   renderItem();
 }
-function submitNum(auto){
-  const c=ST.cur;if(!c||c.type!=='num'||ST.lock)return;
-  const el=$('#numin');const raw=el?el.value.trim():'';
-  if(!auto && raw===''){if(el)el.focus();return;}
-  ST.lock=true;clearInterval(ST.tItem);ST.tItem=null;
-  const r=ST.run,sb=SUBS[ST.sub],i=r.idx,item=c.item;
-  const dt=Date.now()-ST.itemT0;
-  const ok=!auto && raw!=='' && Number(raw)===item.ans;
-  if(auto)r.timeout++;
-  if(dt<700)r.fast++;
-  r.acc.push(ok?1:0);r.rt.push(dt);
-  r.wrongStreak=ok?0:r.wrongStreak+1;
-  r.detail.push({label:`第 ${i+1} 题：${item.q}`,chosen:raw===''?'（未作答）':raw,answer:String(item.ans)+(item.unit||''),ok,exp:item.exp,rt:dt,timeout:auto,visual:false});
-  r.idx++;ST.lock=false;
-  if(r.idx>=sb.max){endSub('');return;}
-  if(r.wrongStreak>=sb.disc){endSub(`连续答错 ${sb.disc} 题，按停测规则中止本分测验`);return;}
-  renderItem();
-}
-
-/* ================= DIGIT SPAN ================= */
-function startDigitTrial(){
-  clearTimeout(ST.tDig);clearInterval(ST.tItem);
-  const r=ST.run,i=r.idx,trial=r.trials[i];
-  ST.lock=false;ST.itemT0=Date.now();
-  ST.cur={type:'digits',trial};
-  $('#itemCard').innerHTML=`<div class="qtop"><span class="qmeta">WMI · 数字广度 · 第 ${i+1} / 9 题 · ${trial.back?'倒背':'顺背'}</span><span class="qtimer" id="itimer">--</span></div>
-    <div class="tbar"><i id="tfill" style="transform:scaleX(1)"></i></div>
-    <div class="digits-stage" id="dstage">
-      <div class="cap">${trial.back?'请记住这串数字，稍后按【相反顺序】输入':'请记住这串数字，稍后按原顺序输入'}</div>
-      <div class="digit" id="digit">·</div>
-      <div class="dots-prog">${trial.seq.map((_,k)=>`<i data-k="${k}"></i>`).join('')}</div>
-    </div>`;
-  const seq=trial.seq,n=seq.length;let k=0;
-  const step=()=>{
-    const el=$('#digit');if(!el)return;
-    if(k>=n){el.textContent='·';ST.tDig=setTimeout(()=>showDigitInput(trial),160);return;}
-    el.textContent=seq[k];
-    $$('#dstage .dots-prog i').forEach((d,j)=>d.classList.toggle('on',j===k));
-    k++;
-    ST.tDig=setTimeout(()=>{const e2=$('#digit');if(e2)e2.textContent='·';ST.tDig=setTimeout(step,150);},780);
-  };
-  ST.tDig=setTimeout(step,480);
-}
-function showDigitInput(trial){
-  const st=$('#dstage');if(!st)return;
-  const n=trial.seq.length;
-  ST.itemT0=Date.now();
-  st.innerHTML=`<div class="cap">${trial.back?'请【倒序】输入刚才的数字（从最后一位开始）':'请按原顺序输入刚才的数字'}</div>
-    <input id="dans" inputmode="numeric" autocomplete="off" maxlength="${Math.max(n,1)}" style="width:${Math.max(210,n*64)}px;height:72px;border:1.5px solid #111;text-align:center;font-family:var(--mono);font-size:34px;letter-spacing:10px;outline:none;background:#fff">
-    <div style="display:flex;gap:10px"><button class="btn sm" onclick="submitDigits(false)">提交</button></div>`;
-  const inp=$('#dans');inp.focus();
-  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitDigits(false);}});
-  inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,n);});
-  startItemTimer(SUBS.digits.limit,()=>submitDigits(true));
-}
-function submitDigits(auto){
-  const c=ST.cur;if(!c||c.type!=='digits'||ST.lock)return;
-  const r=ST.run,i=r.idx,trial=c.trial;
-  const inp=$('#dans');const raw=inp?inp.value.trim():'';
-  if(!auto && raw===''){if(inp)inp.focus();return;}
-  ST.lock=true;clearInterval(ST.tItem);ST.tItem=null;
-  const dt=Date.now()-ST.itemT0;
-  const expected=(trial.back?trial.seq.slice().reverse():trial.seq).join('');
-  const ok=!auto && raw===expected;
-  if(auto)r.timeout++;
-  r.acc.push(ok?1:0);r.rt.push(dt);
-  r.detail.push({label:`第 ${i+1} 题（${trial.back?'倒背':'顺背'} · ${trial.seq.length} 位：${trial.seq.join(' ')}）`,chosen:raw===''?'（未作答）':raw,answer:expected,ok,exp:trial.back?'应从最后一位倒序输入。':'应按呈现顺序输入。',rt:dt,timeout:auto,visual:false});
-  r.idx++;ST.lock=false;
-  if(r.idx>=r.trials.length){endSub('');return;}
-  startDigitTrial();
-}
-
-/* ================= BLOCK-TIMED: SEARCH & CODING ================= */
-function startBlock(type){
-  const sb=SUBS[type];ST.blockEnd=Date.now()+sb.limit*1000;
-  clearInterval(ST.tBlock);
-  const tick=()=>{
-    const left=ST.blockEnd-Date.now();
-    const tt=$('#btimer');if(tt)tt.textContent=fmtT(Math.max(0,left));
-    if(left<=0){clearInterval(ST.tBlock);ST.tBlock=null;endSub('限时结束');}
-  };
-  ST.tBlock=setInterval(tick,100);tick();
-}
-function renderSearch(){
-  const r=ST.run,it=r.items[r.idx];
-  if(!it){endSub('题目全部作答完毕');return;}
-  ST.lock=false;ST.itemT0=Date.now();ST.cur={type:'search',it};
-  const right=r.acc.reduce((a,b)=>a+b,0);
-  $('#itemCard').innerHTML=`<div class="qtop"><span class="qmeta">PSI · 符号检索 · 已答 ${r.acc.length} 题 · 答对 ${right}</span><span class="qtimer" id="btimer">--:--</span></div>
-    <div class="tbar"><i id="tfill" style="transform:scaleX(0)"></i></div>
-    <p class="qtext" style="margin-bottom:14px">目标图形是否出现在右侧这一行中？</p>
-    <div class="search-stage"><div class="search-target">${it.targets.map(symSVG).join('')}</div><div class="search-row">${it.row.map(symSVG).join('')}</div></div>
-    <div class="yn"><button class="opt" onclick="pickYN(true)"><span class="key">F</span>是，出现过</button><button class="opt" onclick="pickYN(false)"><span class="key">J</span>否，没出现</button></div>`;
-}
-function pickYN(val){
-  const c=ST.cur;if(ST.lock||!c||c.type!=='search')return;
-  ST.lock=true;
-  const r=ST.run,it=c.it,dt=Date.now()-ST.itemT0;
-  const ok=val===it.yes;
-  r.acc.push(ok?1:0);r.rt.push(dt);
-  r.detail.push({label:`第 ${r.idx+1} 题`,chosen:val?'是':'否',answer:it.yes?'是':'否',ok,exp:it.yes?'目标图形中至少有一个出现在右侧一行里。':'右侧一行中没有任何一个目标图形。',rt:dt,timeout:false,visual:false});
-  r.idx++;ST.lock=false;
-  if(r.idx>=r.items.length){endSub('题目全部作答完毕');return;}
-  renderSearch();
-}
-function renderCoding(){
-  const r=ST.run;
-  if(r.acc.length>=45){endSub('达到单次限时题量上限');return;}
-  let d=rnd(1,6);
-  if(ST.cur&&ST.cur.type==='coding'&&ST.cur.dig===d)d=d%6+1;
-  ST.lock=false;ST.itemT0=Date.now();ST.cur={type:'coding',dig:d};
-  const right=r.acc.reduce((a,b)=>a+b,0);
-  const key=CODEDIG.map(x=>`<div><b>${x}</b>${symSVG(x-1)}</div>`).join('');
-  const pad=CODEDIG.map(x=>`<button onclick="pickCode(${x})">${x}</button>`).join('');
-  $('#itemCard').innerHTML=`<div class="qtop"><span class="qmeta">PSI · 符号编码 · 已答 ${r.acc.length} 题 · 答对 ${right}</span><span class="qtimer" id="btimer">--:--</span></div>
-    <div class="tbar"><i id="tfill" style="transform:scaleX(0)"></i></div>
-    <div class="code-key">${key}</div>
-    <div class="code-stage">${symSVG(d-1).replace('<svg ','<svg class="sym" ')}</div>
-    <div class="code-pad">${pad}</div>`;
-}
-function pickCode(d){
-  const c=ST.cur;if(ST.lock||!c||c.type!=='coding')return;
-  ST.lock=true;
-  const r=ST.run,dt=Date.now()-ST.itemT0;
-  const ok=d===c.dig;
-  r.acc.push(ok?1:0);r.rt.push(dt);
-  r.detail.push({label:`第 ${r.acc.length} 题`,chosen:String(d),answer:String(c.dig),ok,exp:`该符号在对照表中对应数字 ${c.dig}。`,rt:dt,timeout:false,visual:false});
-  renderCoding();
-}
 document.addEventListener('keydown',e=>{
   if(!$('#s-item').classList.contains('on'))return;
-  const c=ST.cur;if(!c)return;
-  if(['mc','matrix','analogy','figseq'].includes(c.type)){
-    const k='1234'.indexOf(e.key);
-    if(k>=0){e.preventDefault();pick(k);}
-  } else if(c.type==='num'){
-    if(e.key==='Enter'){e.preventDefault();submitNum(false);}
-  } else if(c.type==='search'){
-    if(e.key==='f'||e.key==='F'){e.preventDefault();pickYN(true);}
-    if(e.key==='j'||e.key==='J'){e.preventDefault();pickYN(false);}
-  } else if(c.type==='coding'){
-    if(/^[1-6]$/.test(e.key)){e.preventDefault();pickCode(+e.key);}
-  }
+  if(!ST.cur)return;
+  const k='1234'.indexOf(e.key);
+  if(k>=0){e.preventDefault();pick(k);}
 });
 
 /* ================= SCORING ================= */
-function bandTable(steps){return raw=>{for(const s of steps){if(raw<=s[0])return s[1];}return steps[steps.length-1][1];};}
-const SCALED={
- info:[2,4,6,7,9,10,12,14,16],
- similarity:[2,4,5,7,9,11,13,15,16],
- matrix:[2,4,5,6,7,8,9,11,12,14,15,17,18],
- analogy:[2,5,8,10,12,14,16],
- digits:[2,4,5,7,8,10,11,13,15,17],
- arith:[2,5,8,11,13,15,17],
- search:bandTable([[0,1],[2,3],[4,4],[6,5],[8,6],[10,7],[12,8],[14,9],[16,10],[18,11],[21,12],[24,13],[27,14],[31,15],[35,16],[39,17],[40,18]]),
- coding:bandTable([[0,1],[1,3],[2,5],[3,6],[5,7],[7,8],[9,9],[11,10],[13,11],[15,12],[18,13],[21,14],[24,15],[28,16],[32,17],[36,18]])
-};
-function scaledFor(id,raw){
-  raw=clamp(raw|0,0,40);
-  const t=SCALED[id];
-  return typeof t==='function'?t(raw):t[clamp(raw,0,t.length-1)];
-}
 function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+.3275911*x);
   const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);
   return s*y;}
@@ -1644,10 +1369,6 @@ function drawLandingBell(){
   drawLandingBell();
 })();
 </script>
-
-
-
-
 
 
 </body>
