@@ -529,7 +529,7 @@ button{font-family:inherit;cursor:pointer}
 
 <section class="sec" id="process">
   <div class="wrap">
-    <div class="sec-head rv"><span class="no">03</span><h2>施测流程</h2><span class="en">PROCEDURE · 5 STEPS</span></div>
+    <div class="sec-head rv"><span class="no">03</span><h2>施测流程</h2><span class="en">PROCEDURE · 6 STEPS</span></div>
     <div class="steps">
       <div class="steps-grid">
         <div class="step rv"><div class="dot"></div><span class="tag">STEP 01</span><h4>知情同意</h4><p>阅读测评性质、时长、数据保存方式与免责声明，勾选确认后方可继续。</p></div>
@@ -553,7 +553,7 @@ button{font-family:inherit;cursor:pointer}
           <svg id="bellLanding" viewBox="0 0 520 210" aria-label="正态分布图"></svg>
         </div>
         <table class="tbl" style="margin-top:26px">
-          <tr><th>阶推理指数 HRI</th><th>等级描述</th><th>理论占比</th></tr>
+          <tr><th>高阶推理指数 HRI</th><th>等级描述</th><th>理论占比</th></tr>
           <tr><td>≥ 145</td><td>极超常（高段）</td><td>0.13%</td></tr>
           <tr><td>130 – 144</td><td>极超常</td><td>2.1%</td></tr>
           <tr><td>120 – 129</td><td>超常</td><td>6.4%</td></tr>
@@ -565,7 +565,7 @@ button{font-family:inherit;cursor:pointer}
       </div>
       <div class="rv d1">
         <p class="lead" style="font-size:14.5px"><b>为什么用 θ 而不是简单数对几题。</b>本版每道题预设了难度参数 b：例如 b=3.0 的题，能力 θ=3.0（约 IQ 145）的人答对概率约为 50%。一题“答对”提供了多少信息，取决于它有多难；用 1PL 模型 <b>P(答对) = 1 / (1 + e^(−(θ−b)))</b> 对全部作答做 EAP 后验估计，得到能力 θ 与后验标准差，再换算成 <b>HRI = 100 + 15θ</b>。</p>
-        <p class="lead" style="font-size:14.5px"><b>为什么能在高段继续区分。</b>常规量表只有少量题在 θ&gt;2.5，答对全部后就到顶；本版有约 30 道题的 b 在 2.5–4.5 之间，答对 40 题与答对 48 题会落到不同的 θ 区间，HRI 可以一直拉开到约 178 才再次饱和。</p>
+        <p class="lead" style="font-size:14.5px"><b>为什么能在高段继续区分。</b>常规量表只有少量题在 θ&gt;2.5，答对全部后就到顶；本版有27 道题的 b 在 2.5–4.5 之间，答对 40 题与答对 48 题会落到不同的 θ 区间，HRI 可以一直拉开到约 178 才再次饱和。</p>
         <p class="lead" style="font-size:14.5px"><b>读数时的注意。</b>置信区间由后验标准差给出（约 ±6–10 分）；四个领域题量不同，领域指数比 HRI 波动更大，适合看相对强弱而非精确值；全部题目为原创、难度参数为预设的模拟常模，非临床标准化样本。</p>
       </div>
     </div>
@@ -608,7 +608,7 @@ button{font-family:inherit;cursor:pointer}
         <li><b>内容</b>：包含知觉推理、言语推理、数量推理、逻辑推理四个领域共 5 个分测验、56 道高难度题目。本版不限时，建议预留约 75 分钟，可中途休息。</li>
         <li><b>流程</b>：按固定顺序施测，题目<b>不可回看</b>；本版不限时、不设单题时限与停测规则，系统会记录每题与总分测验用时。</li>
         <li><b>数据</b>：作答与结果只保存在本机浏览器内存中，<b>不会上传</b>；关闭或刷新页面后数据即清除。</li>
-        <li><b>状态要求</b>：请在安静、专注、体力良好的状态下作答；准备纸笔仅可用于非算术分测验的草稿，算术与数字广度分测验不得使用纸笔或计算器。</li>
+        <li><b>状态要求</b>：请在安静、专注、体力良好的状态下作答；可准备纸笔记录思路与草稿（例如旋转方向、外圈位置编号），但不得使用计算器或其他电子设备，作答以页面选择为准。</li>
       </ol>
       <label class="check"><input type="checkbox" id="agree"><span>我已阅读并理解以上说明，自愿参加本次测评，并知悉结果不构成任何医学诊断或鉴定意见。</span></label>
       <div class="actions">
@@ -1456,7 +1456,7 @@ function radarSVG(idx){
   const ang=i=>(-90+i*90)*Math.PI/180;
   const P=(i,v)=>{const r=clamp((v-55)/130,0,1)*R;return[cx+Math.cos(ang(i))*r,cy+Math.sin(ang(i))*r];};
   let g='';
-  [55,90,110,130,150,180].forEach(v=>{
+  [55,90,100,110,130,150,180].forEach(v=>{
     const pts=keys.map((_,i)=>P(i,v).map(n=>n.toFixed(1)).join(',')).join(' ');
     g+='<polygon points="'+pts+'" fill="none" stroke="'+(v===100?'#111':'#c9c9c4')+'" stroke-width="'+(v===100?1.1:.7)+'" '+(v===100?'stroke-dasharray="3 3"':'')+'/>';
   });
@@ -1603,7 +1603,7 @@ function reportHTML(R){
       <li>百分位由正态分布累积分布函数换算；90% 置信区间 ＝ HRI ± 1.645 × 15 × 后验标准差（通常约 ±6–10 分）。</li>
     </ol>
     <h4>二、题目难度与高区分度设计</h4>
-    <p>本套题为高范围自测设计：全部题目为原创或程序生成，难度参数按“高难题的典型答对率”预设——例如 b=3.0 的题，能力 θ=3.0（约 HRI 145）的人答对概率约 50%。约 30 道题的 b 在 2.5–4.5，用于在高分段拉开差异；前段保留少量 b≈1 的题用于锚定。题型覆盖多属性图形矩阵、图形数列、数列推理、高阶类比与逻辑推理，均附唯一规则与解析，可逐题自查。</p>
+    <p>本套题为高范围自测设计：全部题目为原创或程序生成，难度参数按“高难题的典型答对率”预设——例如 b=3.0 的题，能力 θ=3.0（约 HRI 145）的人答对概率约 50%。27 道题的 b 在 2.5–4.5，用于在高分段拉开差异；前段保留少量 b≈1 的题用于锚定。题型覆盖多属性图形矩阵、图形数列、数列推理、高阶类比与逻辑推理，均附唯一规则与解析，可逐题自查。</p>
     <h4>三、结果的解释边界</h4>
     <p>① 本套难度参数与常模均为<b>自建模拟值</b>，并非来自标准化样本，HRI 不能与医院临床测评（如韦氏量表）的 FSIQ 直接等同；② 单次成绩受状态与练习效应影响，且高难题测量误差较大，请结合置信区间解读；③ 领域题量不同（PRI 24 题，其余 8–14 题），领域指数的随机波动大于 HRI；④ 选项为四选一或五选一，存在猜测概率，但高难题猜对的概率有限；⑤ 本测验不是医学诊断工具，也不用于任何智力鉴定。</p>
   </div>
